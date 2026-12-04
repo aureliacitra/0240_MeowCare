@@ -1,97 +1,84 @@
 # MeowCare
 
-Aplikasi Android untuk membantu pemilik usaha penitipan kucing mengelola pelanggan, hewan, layanan, reservasi, dan catatan perawatan harian dari satu ponsel. Project akhir mata kuliah Pengembangan Aplikasi Mobile 2026 (individu).
+Aplikasi Android untuk mencatat data pelanggan, hewan, layanan, reservasi, dan catatan perawatan harian di usaha penitipan kucing.
 
 | | |
 |---|---|
 | **Nama** | Aurelia Citra Pangukir |
 | **NIM** | 20240140240 |
-| **Kampus** | Universitas Muhammadiyah Yogyakarta (UMY) |
+| **Kampus** | Universitas Muhammadiyah Yogyakarta |
 | **Mata kuliah** | Pengembangan Aplikasi Mobile 2026 |
-| **Repository** | `0240_MeowCare` |
+| **Repository** | 0240_MeowCare |
 
 ## Teknologi
 
-- **Aplikasi:** Kotlin, Jetpack Compose (Material 3), Navigation Compose, arsitektur MVVM
-- **Backend:** Node.js + Express.js (REST API), dijalankan lokal
-- **Database:** Supabase (PostgreSQL)
-- **Autentikasi:** JWT (access token) dan refresh token
-- **Penyimpanan lokal:** foto hewan dan catatan perawatan (file JSON) di ponsel
+- **Aplikasi:** Kotlin, Jetpack Compose (Material 3), Navigation Compose, arsitektur MVVM.
+- **Backend:** Node.js + Express (REST API), dijalankan di server sendiri.
+- **Database:** PostgreSQL di Supabase.
+- **Autentikasi:** JWT (access token) dan refresh token.
+- **Penyimpanan lokal:** foto hewan dan catatan perawatan (JSON) di penyimpanan internal aplikasi.
 
 ## Status Fitur
 
-Status: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai
+Status: Belum, Sedang dikerjakan, Selesai. Kolom status menunjukkan status implementasi. Desain (SRS dan diagram) untuk setiap fitur sudah dikerjakan.
 
 | No | Fitur | Rincian | Status | Update terakhir |
 |---|---|---|---|---|
-| 1 | Autentikasi Admin | Register, login, JWT, refresh token, logout | ⬜ Belum | - |
-| 2 | Manajemen Pelanggan | Create, Read, Update, Delete, Search | ⬜ Belum | - |
-| 3 | Manajemen Hewan | CRUDS + foto disimpan lokal | ⬜ Belum | - |
-| 4 | Manajemen Layanan | CRUDS + layanan paket | ⬜ Belum | - |
-| 5 | Manajemen Reservasi | CRUDS + total biaya otomatis + tombol Bayar | ⬜ Belum | - |
-| 6 | Catatan Perawatan Harian | CRUDS, disimpan ke file lokal | ⬜ Belum | - |
+| 1 | Autentikasi Admin | Register, login, token, logout, ubah profil | Belum (desain selesai) | 5 Des 2026 |
+| 2 | Manajemen Pelanggan | CRUDS, search | Belum (desain selesai) | 5 Des 2026 |
+| 3 | Manajemen Hewan | CRUDS + foto disimpan lokal | Belum (desain selesai) | 5 Des 2026 |
+| 4 | Manajemen Layanan | CRUDS, satuan per hari atau per sesi | Belum (desain selesai) | 5 Des 2026 |
+| 5 | Manajemen Reservasi | CRUDS, total biaya otomatis, tombol Bayar | Belum (desain selesai) | 5 Des 2026 |
+| 6 | Catatan Perawatan Harian | CRUDS, disimpan sebagai file lokal JSON | Belum (desain selesai) | 5 Des 2026 |
 
-### Persyaratan teknis (Pedoman Project Akhir)
+## Pernyataan Teknis (Pedoman Project Akhir)
 
-| Persyaratan | Status |
+| Ketentuan | Status |
 |---|---|
-| Login dan register, JWT, refresh token | ⬜ Belum |
-| Otorisasi: satu peran (admin) | ⬜ Belum |
-| Navigasi hanya dengan Navigation Compose | ⬜ Belum |
-| State management dengan MVVM | ⬜ Belum |
-| Minimal 4 entitas saling terhubung | ⬜ Belum |
-| Minimal 5 fitur CRUDS | ⬜ Belum |
-| REST API (request dan parsing JSON) | ⬜ Belum |
-| Database Supabase (Postgres), tanpa Room | ⬜ Belum |
-| File storage (simpan dan baca file lokal) | ⬜ Belum |
-| UI/UX dengan Jetpack Compose | ⬜ Belum |
+| Login dan register dengan JWT dan refresh token | Belum |
+| Arsitektur MVVM | Belum |
+| Navigasi dengan Navigation Compose | Belum |
+| Minimal 4 entitas yang saling terhubung | Selesai (ERD) |
+| Minimal 5 fitur CRUDS | Belum |
+| REST API (request dan parsing JSON) | Belum |
+| Database Supabase (PostgreSQL) | Belum (desain selesai) |
+| File lokal (baca dan simpan) | Belum |
+| UI dengan Jetpack Compose dan Material 3 | Belum |
 
 ## Progress Mingguan
 
-> Tulis satu bagian baru **setiap minggu** (yang terbaru di paling atas), lalu commit.
-> Contoh pesan commit: `docs: update progress minggu 2`
+### Minggu 1 (21/11/2026 – 26/11/2026)
 
-### Minggu 2 (isi tanggal, misalnya 03/12/2026 - 09/12/2026)
+- **Yang dikerjakan:** SRS versi pertama, use case diagram, flowchart, activity diagram per fitur, ERD awal, dan RAT. Pencatatan metode pembayaran ditambahkan pada reservasi.
+- **Kendala:** -
+- **Rencana minggu depan:** Revisi SRS sesuai catatan asdos.
 
-- **Yang dikerjakan:** (isi, misalnya: membuat tabel di Supabase dan endpoint register/login)
-- **Fitur yang berubah statusnya:** (isi, misalnya: Autentikasi Admin → 🟨 Sedang dikerjakan)
-- **Kendala:** (isi, atau tulis "tidak ada")
-- **Rencana minggu depan:** (isi)
+### Minggu 2 (27/11/2026 – 05/12/2026)
 
-### Minggu 1 (isi tanggal, misalnya 26/11/2026 - 02/12/2026)
-
-- **Yang dikerjakan:** Menentukan ide MeowCare, menyusun dokumen SRS (use case, flowchart, activity diagram, ERD, dan RAT), serta merancang entitas dan fitur.
-- **Fitur yang berubah statusnya:** belum ada (masih tahap perancangan).
-- **Kendala:** tidak ada.
-- **Rencana minggu depan:** menyiapkan repository, membuat tabel di Supabase, dan mulai backend (autentikasi).
+- **Yang dikerjakan:** Revisi ERD (reservasi sebagai relasi, admin sebagai entitas, tabel refresh_tokens). Revisi use case (include/extend, Kelola Profil, Cabut Token). Activity diagram dipisah per operasi (tambah, lihat, ubah, hapus) dengan satu titik akhir. Diagram PlantUML untuk use case dan activity diagram. Menghapus diagram arsitektur dan RAT. Daftar Isi disesuaikan. SRS revisi 9.
+- **Kendala:** Menunggu keputusan dosen atau asdos tentang reservasi sebagai relasi dan catatan perawatan sebagai entitas putus-putus.
+- **Rencana minggu depan:** Mulai implementasi backend (Express dan Supabase, autentikasi) dan project Android (Compose dan MVVM).
 
 ## Cara Menjalankan
 
-> Bagian ini diisi setelah backend dan aplikasi mulai berjalan.
-
-**Backend (dijalankan lokal)**
-
-1. (isi: langkah instalasi dan menjalankan server)
-2. Isi file `.env` (kunci rahasia JWT dan kredensial Supabase). File ini **tidak** di-commit.
-
-**Aplikasi Android**
-
-1. Buka folder aplikasi di Android Studio.
-2. Emulator memakai alamat `http://10.0.2.2:<port>`; HP fisik memakai IP komputer di jaringan Wi-Fi yang sama.
+Belum tersedia. Akan diisi setelah backend dan aplikasi Android selesai dibuat.
 
 ## Struktur Repository
 
-> Rencana awal, sesuaikan dengan kondisi sebenarnya.
-
 ```
 0240_MeowCare/
-├── android/    # aplikasi Android (Jetpack Compose)
-├── backend/    # REST API Express.js
-├── docs/       # SRS dan diagram
+├── android/    (belum dibuat)
+├── backend/    (belum dibuat)
+├── docs/       (SRS, diagram, ERD)
 └── README.md
 ```
 
 ## Dokumentasi
 
-- SRS MeowCare (folder `docs/`)
-- Diagram: use case, flowchart, activity diagram, ERD, dan RAT (folder `docs/`)
+- SRS MeowCare (revisi 9): `docs/`
+- Diagram use case dan activity diagram (PlantUML): `docs/`
+- ERD: `docs/`
+
+---
+
+Terakhir diperbarui: 5 Desember 2026
