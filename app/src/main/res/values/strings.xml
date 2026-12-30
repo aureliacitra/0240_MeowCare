@@ -1,3 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MeowCare</string>
+
+    <string name="label_nama">Nama</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_konfirmasi_password">Konfirmasi password</string>
+
+    <string name="login_title">Masuk ke MeowCare</string>
+    <string name="login_subtitle">Kelola penitipan dan grooming kucing</string>
+    <string name="button_login">Masuk</string>
+    <string name="link_to_register">Belum punya akun? Daftar</string>
+
+    <string name="register_title">Buat akun admin</string>
+    <string name="button_register">Daftar</string>
+    <string name="link_to_login">Sudah punya akun? Masuk</string>
+    <string name="register_success">Pendaftaran berhasil, silakan masuk</string>
+
+    <string name="cd_show_password">Tampilkan password</string>
+    <string name="cd_hide_password">Sembunyikan password</string>
+
+    <string name="error_empty_field">Semua kolom wajib diisi</string>
+    <string name="error_password_too_short">Password minimal %1$d karakter</string>
+    <string name="error_password_mismatch">Konfirmasi password tidak sama</string>
+    <string name="error_network">Tidak dapat terhubung ke server. Pastikan backend sudah berjalan.</string>
+    <string name="error_unknown">Terjadi kesalahan, coba lagi</string>
+
+    <string name="action_show">Tampilkan</string>
+    <string name="action_hide">Sembunyikan</string>
+    <string name="menu_layanan">Layanan</string>
+    <string name="button_logout">Keluar</string>
+
+    <string name="layanan_search_hint">Cari layanan</string>
+    <string name="layanan_empty">Belum ada layanan</string>
+    <string name="layanan_form_add">Tambah layanan</string>
+    <string name="layanan_form_edit">Ubah layanan</string>
+    <string name="label_nama_layanan">Nama layanan</string>
+    <string name="label_deskripsi">Deskripsi (opsional)</string>
+    <string name="label_harga">Harga (Rp)</string>
+    <string name="label_satuan">Satuan</string>
+    <string name="layanan_price_format">%1$s / %2$s</string>
+    <string name="layanan_delete_title">Hapus layanan</string>
+    <string name="layanan_delete_message">Yakin ingin menghapus layanan %1$s?</string>
+
+    <string name="button_save">Simpan</string>
+    <string name="button_cancel">Batal</string>
+    <string name="button_delete">Hapus</string>
+    <string name="button_retry">Coba lagi</string>
+    <string name="cd_add">Tambah</string>
+    <string name="cd_edit">Ubah</string>
+    <string name="cd_delete">Hapus</string>
+
+    <string name="error_invalid_price">Harga harus berupa angka lebih dari 0</string>
+    <string name="button_add">Tambah</string>
+    <string name="button_edit">Ubah</string>
+
+    <string name="menu_pelanggan">Pelanggan</string>
+    <string name="pelanggan_search_hint">Cari nama atau no HP</string>
+    <string name="pelanggan_empty">Belum ada pelanggan</string>
+    <string name="pelanggan_form_add">Tambah pelanggan</string>
+    <string name="pelanggan_form_edit">Ubah pelanggan</string>
+    <string name="label_no_hp">No HP</string>
+    <string name="label_alamat">Alamat</string>
+    <string name="label_catatan">Catatan (opsional)</string>
+    <string name="pelanggan_delete_title">Hapus pelanggan</string>
+    <string name="pelanggan_delete_message">Yakin ingin menghapus pelanggan %1$s?</string>
+    <string name="error_invalid_phone">No HP harus %1$d-%2$d digit angka</string>
+
+    <string name="menu_hewan">Hewan</string>
+    <string name="hewan_search_hint">Cari nama, ras, atau pemilik</string>
+    <string name="hewan_empty">Belum ada hewan</string>
+    <string name="hewan_form_add">Tambah hewan</string>
+    <string name="hewan_form_edit">Ubah hewan</string>
+    <string name="hewan_pilih_pemilik">Pilih pemilik</string>
+    <string name="label_pemilik">Pemilik</string>
+    <string name="label_ras">Ras</string>
+    <string name="label_umur">Umur (bulan)</string>
+    <string name="label_jenis_kelamin">Jenis kelamin</string>
+    <string name="label_warna">Warna</string>
+    <string name="label_kondisi">Kondisi khusus (opsional)</string>
+    <string name="button_pick_foto">Pilih foto</string>
+    <string name="button_change_foto">Ganti foto</string>
+    <string name="hewan_delete_title">Hapus hewan</string>
+    <string name="hewan_delete_message">Yakin ingin menghapus hewan %1$s?</string>
+    <string name="hewan_subtitle">%1$s • %2$s</string>
+    <string name="hewan_umur">%1$d bulan</string>
+    <string name="hewan_pemilik">Pemilik: %1$s</string>
+    <string name="error_invalid_age">Umur harus berupa angka 0 atau lebih</string>
+
+    <string name="menu_reservasi">Reservasi</string>
+    <string name="reservasi_search_hint">Cari pelanggan, hewan, layanan, atau status</string>
+    <string name="reservasi_empty">Belum ada reservasi</string>
+    <string name="reservasi_form_add">Tambah reservasi</string>
+    <string name="reservasi_form_edit">Ubah reservasi</string>
+    <string name="label_layanan">Layanan</string>
+    <string name="label_status">Status</string>
+    <string name="label_metode">Metode pembayaran</string>
+    <string name="label_tgl_masuk">Tanggal masuk</string>
+    <string name="label_tgl_keluar">Tanggal keluar</string>
+    <string name="date_field_format">%1$s: %2$s</string>
+    <string name="hewan_pilih">Pilih hewan</string>
+    <string name="layanan_pilih">Pilih layanan</string>
+    <string name="reservasi_estimasi">Perkiraan total: %1$s</string>
+    <string name="reservasi_total">Total: %1$s</string>
+    <string name="reservasi_tanggal">%1$s s.d. %2$s</string>
+    <string name="reservasi_belum_dibayar">Belum dibayar</string>
+    <string name="reservasi_dibayar">Dibayar: %1$s</string>
+    <string name="reservasi_pay_title">Pembayaran</string>
+    <string name="reservasi_delete_title">Hapus reservasi</string>
+    <string name="reservasi_delete_message">Yakin ingin menghapus reservasi untuk %1$s?</string>
+    <string name="button_pay">Bayar</string>
+    <string name="button_ok">OK</string>
+    <string name="error_invalid_date_range">Tanggal keluar tidak boleh sebelum tanggal masuk</string>
+
+    <string name="button_catatan">Catatan</string>
+    <string name="button_back">Kembali</string>
+    <string name="catatan_title">Catatan: %1$s</string>
+    <string name="catatan_search_hint">Cari judul atau isi</string>
+    <string name="catatan_empty">Belum ada catatan</string>
+    <string name="catatan_unreadable">File catatan tidak dapat dibaca, ditampilkan kosong</string>
+    <string name="catatan_form_add">Tambah catatan</string>
+    <string name="catatan_form_edit">Ubah catatan</string>
+    <string name="catatan_meta">%1$s • %2$s</string>
+    <string name="label_jenis_catatan">Jenis catatan</string>
+    <string name="label_judul">Judul</string>
+    <string name="label_isi">Isi catatan</string>
+    <string name="label_tanggal">Tanggal</string>
+    <string name="catatan_delete_title">Hapus catatan</string>
+    <string name="catatan_delete_message">Yakin ingin menghapus catatan %1$s?</string>
+    <string name="error_storage">Gagal menyimpan catatan ke file lokal</string>
+
+    <string name="loginscreen_title">Masuk ke MeowCare</string>
+    <string name="loginscreen_email">Email</string>
+    <string name="loginscreen_password">Kata sandi</string>
+    <string name="loginscreen_button">Masuk</string>
+    <string name="loginscreen_to_register">Belum punya akun? Daftar</string>
+    <string name="loginscreen_show">Tampilkan</string>
+    <string name="loginscreen_hide">Sembunyikan</string>
+
+    <string name="profil_title">Profil</string>
+    <string name="profil_menu">Profil</string>
+    <string name="profil_label_nama">Nama</string>
+    <string name="profil_label_email">Email</string>
+    <string name="profil_saved">Profil berhasil diperbarui</string>
+    <string name="profil_logout">Keluar</string>
+    <string name="profil_logout_title">Keluar dari akun?</string>
+    <string name="profil_logout_message">Kamu perlu login lagi untuk menggunakan aplikasi.</string>
+
+    <string name="searchbar_clear">Hapus pencarian</string>
+    <string name="profil_section_edit">Ubah data akun</string>
+
+    <string name="reservasi_add_pelanggan">+ Pelanggan baru</string>
+    <string name="reservasi_add_hewan">+ Hewan baru</string>
+    <string name="quick_pelanggan_title">Pelanggan baru</string>
+    <string name="quick_hewan_title">Hewan baru</string>
+
+    <string name="home_menu">Beranda</string>
+    <string name="home_subtitle">Kelola penitipan dan perawatan hewan</string>
+    <string name="home_desc_reservasi">Catat penitipan, grooming, dan pembayaran</string>
+    <string name="home_desc_pelanggan">Data pemilik hewan</string>
+    <string name="home_desc_hewan">Data hewan beserta foto</string>
+    <string name="home_desc_layanan">Daftar layanan dan harga</string>
+    <string name="home_catatan">Catatan Perawatan</string>
+    <string name="home_desc_catatan_semua">Catat makan, kesehatan, dan perilaku harian</string>
+
+    <string name="reservasi_detail_title">Detail Reservasi</string>
+    <string name="detail_back">Kembali</string>
+    <string name="catatan_title_semua">Catatan Perawatan</string>
+    <string name="catatan_hewan_unknown">Hewan tidak dikenal</string>
+
+    <string name="reservasi_warn_title">Ubah Reservasi</string>
+    <string name="reservasi_warn_selesai_dibayar">Reservasi ini sudah selesai dan sudah dibayar. Perubahan bisa memengaruhi total biaya. Lanjut mengubah?</string>
+    <string name="reservasi_warn_dibatalkan">Reservasi ini sudah dibatalkan. Yakin ingin mengubahnya?</string>
+    <string name="reservasi_warn_lanjut">Lanjut</string>
+
+    <string name="pelanggan_detail_title">Detail Pelanggan</string>
+    <string name="pelanggan_hewan_empty">Belum ada hewan terdaftar</string>
 </resources>
