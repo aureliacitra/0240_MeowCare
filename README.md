@@ -6,8 +6,6 @@ Aplikasi Android untuk mencatat data pelanggan, hewan, layanan, reservasi, dan c
 |---|---|
 | **Nama** | Aurelia Citra Pangukir |
 | **NIM** | 20240140240 |
-| **Mata kuliah** | Pengembangan Aplikasi Mobile 2026 |
-| **Repository mobile** | 0240_MeowCare (repository ini) |
 | **Repository API** | [0240_API_MeowCare](https://github.com/aureliacitra/0240_API_MeowCare) |
 
 ## Teknologi
