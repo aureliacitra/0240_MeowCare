@@ -32,7 +32,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.meowcare.R
+import com.example.meowcare.util.Constants
 import com.example.meowcare.util.UiState
+
+/** Teks pesan error kecil berwarna merah, dipakai di bawah field. */
+@Composable
+internal fun FieldError(res: Int, modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(res, Constants.PASSWORD_MIN_LENGTH),
+        color = MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodySmall,
+        modifier = modifier
+    )
+}
 
 @Composable
 fun RegisterScreen(
@@ -41,6 +53,7 @@ fun RegisterScreen(
     onNavigateToLogin: () -> Unit
 ) {
     val state by viewModel.registerState.collectAsState()
+    val errors by viewModel.fieldErrors.collectAsState()
     val context = LocalContext.current
     var nama by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
@@ -75,18 +88,28 @@ fun RegisterScreen(
 
         OutlinedTextField(
             value = nama,
-            onValueChange = { nama = it },
+            onValueChange = {
+                nama = it
+                viewModel.clearFieldErrors()
+            },
             label = { Text(stringResource(R.string.label_nama)) },
             singleLine = true,
+            isError = errors.nama != null,
+            supportingText = errors.nama?.let { res -> { FieldError(res) } },
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(12.dp))
 
         OutlinedTextField(
             value = email,
-            onValueChange = { email = it },
+            onValueChange = {
+                email = it
+                viewModel.clearFieldErrors()
+            },
             label = { Text(stringResource(R.string.label_email)) },
             singleLine = true,
+            isError = errors.email != null,
+            supportingText = errors.email?.let { res -> { FieldError(res) } },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth()
         )
@@ -94,16 +117,24 @@ fun RegisterScreen(
 
         PasswordField(
             value = password,
-            onValueChange = { password = it },
+            onValueChange = {
+                password = it
+                viewModel.clearFieldErrors()
+            },
             label = stringResource(R.string.label_password)
         )
+        errors.password?.let { FieldError(it, Modifier.fillMaxWidth().padding(start = 16.dp, top = 4.dp)) }
         Spacer(Modifier.height(12.dp))
 
         PasswordField(
             value = konfirmasi,
-            onValueChange = { konfirmasi = it },
+            onValueChange = {
+                konfirmasi = it
+                viewModel.clearFieldErrors()
+            },
             label = stringResource(R.string.label_konfirmasi_password)
         )
+        errors.konfirmasi?.let { FieldError(it, Modifier.fillMaxWidth().padding(start = 16.dp, top = 4.dp)) }
 
         (state as? UiState.Error)?.let {
             Spacer(Modifier.height(12.dp))
