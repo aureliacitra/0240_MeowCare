@@ -26,11 +26,14 @@ import com.example.meowcare.R
 import com.example.meowcare.data.model.Hewan
 import com.example.meowcare.data.model.Pelanggan
 import com.example.meowcare.ui.auth.asText
+import com.example.meowcare.ui.components.AddFab
+import com.example.meowcare.ui.components.AppCardShape
 import com.example.meowcare.ui.components.AppSearchBar
 import com.example.meowcare.ui.components.ChipChoice
 import com.example.meowcare.ui.components.DropdownField
 import com.example.meowcare.ui.components.FormDialog
 import com.example.meowcare.ui.components.LoadingView
+import com.example.meowcare.ui.components.ScreenHeader
 import com.example.meowcare.util.Constants
 import com.example.meowcare.util.UiState
 import kotlinx.coroutines.launch
@@ -49,6 +52,7 @@ fun HewanScreen(
     val pelangganList by viewModel.pelangganList.collectAsState()
 
     var formOpen by remember { mutableStateOf(false) }
+    val jumlah = (listState as? UiState.Success)?.data?.size ?: 0
 
     LaunchedEffect(saveState) {
         if (saveState is UiState.Success) {
@@ -61,15 +65,13 @@ fun HewanScreen(
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            AddFab(
                 onClick = {
                     viewModel.resetSave()
                     viewModel.loadPelanggan()
                     formOpen = true
                 }
-            ) {
-                Text(stringResource(R.string.button_add))
-            }
+            )
         }
     ) { padding ->
         Column(
@@ -77,11 +79,12 @@ fun HewanScreen(
                 .padding(padding)
                 .padding(horizontal = 16.dp)
         ) {
-            Text(
-                text = stringResource(R.string.menu_hewan),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(vertical = 8.dp)
+            Spacer(Modifier.height(8.dp))
+            ScreenHeader(
+                title = stringResource(R.string.menu_hewan),
+                subtitle = stringResource(R.string.header_jumlah, jumlah)
             )
+            Spacer(Modifier.height(12.dp))
 
             AppSearchBar(
                 query = query,
@@ -156,7 +159,7 @@ fun HewanScreen(
 
 @Composable
 private fun HewanThumb(foto: String?, nama: String) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     if (foto != null) {
         AsyncImage(
             model = File(foto),
@@ -185,9 +188,9 @@ private fun HewanThumb(foto: String?, nama: String) {
 
 @Composable
 private fun HewanCard(hewan: Hewan, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Card(onClick = onClick, shape = AppCardShape, modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             HewanThumb(foto = hewan.foto, nama = hewan.nama)
@@ -283,7 +286,7 @@ internal fun HewanFormDialog(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(72.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(16.dp))
                 )
                 Spacer(Modifier.width(12.dp))
             }
