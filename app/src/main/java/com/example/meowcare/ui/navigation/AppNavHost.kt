@@ -1,10 +1,17 @@
 package com.example.meowcare.ui.navigation
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.DateRange
@@ -13,9 +20,9 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -91,6 +99,62 @@ fun AppNavHost(container: AppContainer) {
     }
 }
 
+// Menu bawah berbentuk pil yang melayang. Tab aktif tampil sebagai pil berwarna dengan nama.
+@Composable
+private fun FloatingNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(32.dp),
+        color = colors.surface,
+        tonalElevation = 3.dp,
+        shadowElevation = 8.dp,
+        modifier = Modifier
+            .navigationBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            bottomItems.forEach { item ->
+                val selected = currentRoute == item.route
+                val label = stringResource(item.labelRes)
+                Surface(
+                    onClick = { onSelect(item.route) },
+                    shape = RoundedCornerShape(24.dp),
+                    color = if (selected) colors.primary else Color.Transparent
+                ) {
+                    Row(
+                        modifier = Modifier.padding(
+                            horizontal = if (selected) 14.dp else 10.dp,
+                            vertical = 10.dp
+                        ),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = item.icon,
+                            contentDescription = label,
+                            tint = if (selected) colors.onPrimary else colors.onSurfaceVariant
+                        )
+                        if (selected) {
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = colors.onPrimary,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun AppNavGraph(
     factory: ViewModelFactory,
@@ -127,16 +191,7 @@ private fun AppNavGraph(
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
-                    bottomItems.forEach { item ->
-                        NavigationBarItem(
-                            selected = currentRoute == item.route,
-                            onClick = { navigateTab(item.route) },
-                            icon = { Icon(item.icon, contentDescription = null) },
-                            label = { Text(stringResource(item.labelRes)) }
-                        )
-                    }
-                }
+                FloatingNavBar(currentRoute = currentRoute, onSelect = navigateTab)
             }
         }
     ) { padding ->
@@ -203,7 +258,7 @@ private fun AppNavGraph(
             }
             composable(Routes.PELANGGAN) {
                 val pelangganViewModel: PelangganViewModel = viewModel(factory = factory)
-                // Dipakai untuk menampilkan hewan milik pelanggan di detail pelanggan
+                // Dipakai untuk menampilkan hewan milik pelanggan di daftar dan detail pelanggan
                 val hewanViewModel: HewanViewModel = viewModel(
                     key = "hewan-pelanggan",
                     factory = factory
