@@ -20,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -44,15 +43,17 @@ import androidx.compose.ui.unit.dp
 import com.example.meowcare.R
 import com.example.meowcare.data.model.Reservasi
 import com.example.meowcare.ui.auth.asText
+import com.example.meowcare.ui.components.AddFab
+import com.example.meowcare.ui.components.AppCardShape
 import com.example.meowcare.ui.components.AppSearchBar
 import com.example.meowcare.ui.components.ChipChoice
 import com.example.meowcare.ui.components.DateField
 import com.example.meowcare.ui.components.DropdownField
 import com.example.meowcare.ui.components.FormDialog
 import com.example.meowcare.ui.components.LoadingView
+import com.example.meowcare.ui.components.ScreenHeader
 import com.example.meowcare.util.BiayaCalculator
 import com.example.meowcare.util.Constants
-import com.example.meowcare.util.ErrorKind
 import com.example.meowcare.util.UiState
 import com.example.meowcare.util.formatRupiah
 import java.time.LocalDate
@@ -65,19 +66,18 @@ fun ReservasiScreen(
     val listState by viewModel.listState.collectAsState()
     val query by viewModel.query.collectAsState()
     var formOpen by remember { mutableStateOf(false) }
+    val jumlah = (listState as? UiState.Success)?.data?.size ?: 0
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            AddFab(
                 onClick = {
                     viewModel.resetSave()
                     viewModel.loadOptions()
                     formOpen = true
                 }
-            ) {
-                Text(stringResource(R.string.button_add))
-            }
+            )
         }
     ) { padding ->
         Column(
@@ -85,11 +85,12 @@ fun ReservasiScreen(
                 .padding(padding)
                 .padding(horizontal = 16.dp)
         ) {
-            Text(
-                text = stringResource(R.string.menu_reservasi),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(vertical = 8.dp)
+            Spacer(Modifier.height(8.dp))
+            ScreenHeader(
+                title = stringResource(R.string.menu_reservasi),
+                subtitle = stringResource(R.string.header_jumlah, jumlah)
             )
+            Spacer(Modifier.height(12.dp))
 
             AppSearchBar(
                 query = query,
@@ -168,8 +169,8 @@ internal fun StatusChip(status: String) {
 private fun ReservasiCard(reservasi: Reservasi, onClick: () -> Unit) {
     val dibayar = reservasi.metodePembayaran != null
 
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    Card(onClick = onClick, shape = AppCardShape, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(

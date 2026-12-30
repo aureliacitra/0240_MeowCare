@@ -1,6 +1,7 @@
 package com.example.meowcare.ui.pelanggan
 
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -50,12 +50,15 @@ import com.example.meowcare.R
 import com.example.meowcare.data.model.Hewan
 import com.example.meowcare.data.model.Pelanggan
 import com.example.meowcare.ui.auth.asText
+import com.example.meowcare.ui.components.AddFab
+import com.example.meowcare.ui.components.AppCardShape
 import com.example.meowcare.ui.components.AppSearchBar
 import com.example.meowcare.ui.components.ConfirmDialog
 import com.example.meowcare.ui.components.DetailTopBar
 import com.example.meowcare.ui.components.FormDialog
 import com.example.meowcare.ui.components.InfoRow
 import com.example.meowcare.ui.components.LoadingView
+import com.example.meowcare.ui.components.ScreenHeader
 import com.example.meowcare.ui.hewan.HewanViewModel
 import com.example.meowcare.util.Constants
 import com.example.meowcare.util.UiState
@@ -109,6 +112,7 @@ fun PelangganScreen(
         .orEmpty()
 
     val detail = (listState as? UiState.Success)?.data?.firstOrNull { it.id == detailId }
+    val jumlah = (listState as? UiState.Success)?.data?.size ?: 0
 
     // Pelanggan sudah tidak ada (misalnya terhapus): tutup detail
     LaunchedEffect(listState, detail) {
@@ -120,15 +124,13 @@ fun PelangganScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            AddFab(
                 onClick = {
                     viewModel.resetSave()
                     editing = null
                     formOpen = true
                 }
-            ) {
-                Text(stringResource(R.string.button_add))
-            }
+            )
         }
     ) { padding ->
         Column(
@@ -136,11 +138,12 @@ fun PelangganScreen(
                 .padding(padding)
                 .padding(horizontal = 16.dp)
         ) {
-            Text(
-                text = stringResource(R.string.menu_pelanggan),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(vertical = 8.dp)
+            Spacer(Modifier.height(8.dp))
+            ScreenHeader(
+                title = stringResource(R.string.menu_pelanggan),
+                subtitle = stringResource(R.string.header_jumlah, jumlah)
             )
+            Spacer(Modifier.height(12.dp))
 
             AppSearchBar(
                 query = query,
@@ -257,8 +260,8 @@ private fun PelangganCard(
     hewanList: List<Hewan>,
     onClick: () -> Unit
 ) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    Card(onClick = onClick, shape = AppCardShape, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = pelanggan.nama,
                 style = MaterialTheme.typography.titleMedium,
@@ -310,7 +313,10 @@ private fun PelangganDetailDialog(
         onDismissRequest = onBack,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        Surface(modifier = Modifier.fillMaxSize()) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
             Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
                 DetailTopBar(
                     title = stringResource(R.string.pelanggan_detail_title),
@@ -325,8 +331,8 @@ private fun PelangganDetailDialog(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
+                    Card(shape = AppCardShape, modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.padding(18.dp)) {
                             InfoRow(stringResource(R.string.label_nama), pelanggan.nama)
                             InfoRow(stringResource(R.string.label_no_hp), pelanggan.noHp)
                             InfoRow(stringResource(R.string.label_alamat), pelanggan.alamat)
@@ -348,8 +354,8 @@ private fun PelangganDetailDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         else -> hewanList.forEach { hewan ->
-                            Card(modifier = Modifier.fillMaxWidth()) {
-                                Column(modifier = Modifier.padding(12.dp)) {
+                            Card(shape = AppCardShape, modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(16.dp)) {
                                     Text(
                                         text = hewan.nama,
                                         style = MaterialTheme.typography.titleSmall,
